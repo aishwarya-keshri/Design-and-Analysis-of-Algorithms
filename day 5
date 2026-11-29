@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <time.h>
+
+// Recursive function to find sum from 1 to n
+long long recursiveSum(long long n)
+{
+    if (n == 0)
+        return 0;
+
+    return n + recursiveSum(n - 1);
+}
+
+// Iterative function to find sum from 1 to n
+long long iterativeSum(long long n)
+{
+    long long sum = 0;
+
+    for (long long i = 1; i <= n; i++)
+    {
+        sum = sum + i;
+    }
+
+    return sum;
+}
+
+int main()
+{
+    long long n;
+    long long sumRecursive, sumIterative;
+    clock_t start, end;
+    double recursiveTime, iterativeTime;
+
+    printf("Enter a high value of n: ");
+    scanf("%lld", &n);
+
+    // Measuring time for recursive method
+    start = clock();
+    sumRecursive = recursiveSum(n);
+    end = clock();
+
+    recursiveTime = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    // Measuring time for iterative method
+    start = clock();
+    sumIterative = iterativeSum(n);
+    end = clock();
+
+    iterativeTime = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    printf("\nSum using Recursion = %lld", sumRecursive);
+    printf("\nTime taken by Recursion = %f seconds\n",
+           recursiveTime);
+
+    printf("\nSum using Iteration = %lld", sumIterative);
+    printf("\nTime taken by Iteration = %f seconds\n",
+           iterativeTime);
+
+    /*
+    INTERVIEW QUESTION 1:
+    Which code is best: iterative or recursive? Why?
+
+    Answer:
+    For this problem, the iterative method is better because it
+    generally takes less memory and avoids function-call overhead.
+    Recursion uses the call stack for every recursive call and may
+    cause stack overflow when n is very large.
+
+    Both methods have O(n) time complexity.
+    Iterative space complexity = O(1)
+    Recursive space complexity = O(n)
+    */
+
+    /*
+    INTERVIEW QUESTION 2:
+    Give a scenario where you will use recursion over iteration.
+
+    Answer:
+    Recursion is preferred when a problem has a naturally recursive
+    structure, such as tree traversal, DFS, backtracking, divide and
+    conquer, or processing nested structures.
+
+    Example:
+    Traversing a binary tree is easier to implement using recursion
+    because each subtree can be solved using the same function.
+    */
+
+    return 0;
+}
